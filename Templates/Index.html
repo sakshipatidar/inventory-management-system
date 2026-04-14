@@ -2,12 +2,21 @@
 <html>
 <head>
 <title>Inventory Management</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body>
-
+<div class="container mt-4">
+<a href="/export">Export to Excel</a>
 <h1>Inventory Management System</h1>
 
+<form method="GET">
+    <input type="text" name="search" placeholder="Search product">
+    <button type="submit">Search</button>
+</form>
+<h3>Dashboard</h3>
+<p>Total Products: {{ total_products }}</p>
+<p>Total Quantity: {{ total_quantity }}</p>
 <h2>Add Product</h2>
 
 <form action="/add" method="POST">
@@ -30,24 +39,37 @@ Quantity:
 <table border="1">
 
 <tr>
-<th>ID</th>
-<th>Name</th>
-<th>Price</th>
-<th>Quantity</th>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Actions</th>   
 </tr>
 
 {% for product in products %}
 
 <tr>
-<td>{{product[0]}}</td>
-<td>{{product[1]}}</td>
-<td>{{product[2]}}</td>
-<td>{{product[3]}}</td>
-</tr>
+    <td>{{product[0]}}</td>
+    <td>{{product[1]}}</td>
+    <td>{{product[2]}}</td>
+    <td>{{product[3]}}</td>
 
+    <td>
+        <a href="/edit/{{ product[0] }}">Edit</a>
+        <a href="/delete/{{ product[0] }}">Delete</a>
+    </td>
+</tr>
 {% endfor %}
 
-</table>
 
+</table>
+<h3>Low Stock Products</h3>
+<ul>
+{% for item in low_stock %}
+    <li>{{ item[1] }} ({{ item[3] }})</li>
+{% endfor %}
+</ul>
+
+</div>
 </body>
 </html>
